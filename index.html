@@ -1,0 +1,89 @@
+<style>
+  /* تحسين التصميم ليكون أكثر حداثة */
+  body { background: #0f172a; color: white; text-align: center; font-family: 'Inter', 'Segoe UI', sans-serif; padding: 20px; }
+  .app-card { background: #1e293b; padding: 30px; border-radius: 24px; max-width: 500px; margin: auto; box-shadow: 0 20px 50px rgba(0,0,0,0.6); border: 1px solid rgba(255,255,255,0.05); }
+  
+  h2 { color: #38bdf8; margin-bottom: 10px; }
+  
+  textarea { 
+    width: 100%; height: 150px; padding: 15px; border-radius: 15px; border: 2px solid #334155; 
+    background: #0f172a; color: #e2e8f0; font-size: 1.1rem; margin: 15px 0; box-sizing: border-box; 
+    transition: 0.3s; resize: none;
+  }
+  textarea:focus { border-color: #38bdf8; outline: none; box-shadow: 0 0 15px rgba(56, 189, 248, 0.2); }
+
+  .stats { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 10px; margin-bottom: 20px; }
+  .stat-item { background: #334155; padding: 12px; border-radius: 12px; transition: 0.3s; }
+  .stat-item:hover { background: #475569; }
+  .stat-num { display: block; font-size: 1.6rem; color: #38bdf8; font-weight: bold; }
+  .stat-label { font-size: 0.8rem; color: #94a3b8; }
+
+  .actions { display: flex; gap: 10px; }
+  .btn { 
+    flex: 1; padding: 12px; border: none; border-radius: 12px; color: white; 
+    font-weight: bold; cursor: pointer; transition: 0.3s; display: flex; align-items: center; justify-content: center; gap: 8px;
+  }
+  .btn-copy { background: #38bdf8; color: #0f172a; }
+  .btn-copy:hover { background: #7dd3fc; transform: translateY(-2px); }
+  .btn-clear { background: #ef4444; }
+  .btn-clear:hover { background: #f87171; transform: translateY(-2px); }
+</style>
+
+<div class="app-card">
+  <h2>محلل النصوص برو 🚀</h2>
+  <p style="color: #94a3b8;">حلل نصوصك وانسخها بضغطة واحدة</p>
+  
+  <textarea id="textInput" placeholder="ابدأ الكتابة هنا..." oninput="analyzeText()"></textarea>
+
+  <div class="stats">
+    <div class="stat-item">
+      <span class="stat-num" id="charCount">0</span>
+      <span class="stat-label">حرف</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num" id="wordCount">0</span>
+      <span class="stat-label">كلمة</span>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num" id="lineCount">0</span>
+      <span class="stat-label">أسطر</span>
+    </div>
+  </div>
+
+  <div class="actions">
+    <button class="btn btn-copy" onclick="copyText()">📋 نسخ النص</button>
+    <button class="btn btn-clear" onclick="clearText()">🗑️ مسح</button>
+  </div>
+</div>
+
+<script>
+  function analyzeText() {
+    const text = document.getElementById('textInput').value;
+    
+    // 1. حساب الحروف
+    document.getElementById('charCount').innerText = text.length;
+    
+    // 2. حساب الكلمات
+    const words = text.trim().split(/\s+/);
+    document.getElementById('wordCount').innerText = text.trim() === "" ? 0 : words.length;
+
+    // 3. حساب الأسطر (الميزة الجديدة)
+    const lines = text.split(/\r\n|\r|\n/).filter(line => line !== "").length;
+    document.getElementById('lineCount').innerText = text === "" ? 0 : (text.split('\n').length);
+  }
+
+  function copyText() {
+    const textOutput = document.getElementById('textInput');
+    textOutput.select();
+    document.execCommand('copy'); // أمر النسخ للحافظة
+    
+    const copyBtn = document.querySelector('.btn-copy');
+    copyBtn.innerText = "✅ تم النسخ!";
+    setTimeout(() => { copyBtn.innerText = "📋 نسخ النص"; }, 2000);
+  }
+
+  function clearText() {
+    document.getElementById('textInput').value = "";
+    analyzeText(); // لتصفير العدادات
+  }
+</script>
